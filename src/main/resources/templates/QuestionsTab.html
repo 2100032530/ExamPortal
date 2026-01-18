@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Manage Questions</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+
+<body>
+
+<nav class="navbar navbar-dark bg-dark">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="/admin/home">⬅ Back to Dashboard</a>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <h3>Question Management</h3>
+    <p>Perform CRUD operations on questions</p>
+
+    <div class="d-grid gap-3 col-6 mx-auto mt-4">
+
+        <form th:action="@{/question/createquestion}" method="get">
+    <button class="btn btn-primary" type="submit">
+        Create Question
+    </button>
+</form>
+
+        <button class="btn btn-secondary">Update Question</button>
+
+        <button class="btn btn-success" onclick="getAllQuestions()">
+            Get Questions
+        </button>
+
+        <button class="btn btn-danger">Delete Question</button>
+
+    </div>
+
+    <hr>
+
+    <pre id="output"></pre>
+
+</div>
+
+<script>
+function getAllQuestions() {
+    fetch("http://localhost:8080/question/getallquestions")
+        .then(response => response.json())
+        .then(data => {
+            document.getElementById("output").innerText =
+                JSON.stringify(data, null, 2);
+        })
+        .catch(err => console.error(err));
+}
+</script>
+
+</body>
+</html>
